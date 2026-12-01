@@ -3,6 +3,7 @@ package com.dt2.gtavi.controller;
 import com.dt2.gtavi.entities.Arma;
 import com.dt2.gtavi.repository.ArmaRepository;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,7 +30,7 @@ public class ArmaController {
     }
 
     @PostMapping
-    public String criarArma(@RequestBody Arma a){
+    public String criarArma(@Valid @RequestBody Arma a){
         try{
             repository.save(a);
             return "Arma salva com sucesso";
@@ -44,7 +45,7 @@ public class ArmaController {
     }
 
     @PutMapping("/{id}")
-    public void atualizar (@PathVariable int id, @RequestBody Arma a){
+    public void atualizar (@PathVariable int id,@Valid @RequestBody Arma a){
         Arma arma = repository.getReferenceById(id);
 
         arma.setNome(a.getNome());
