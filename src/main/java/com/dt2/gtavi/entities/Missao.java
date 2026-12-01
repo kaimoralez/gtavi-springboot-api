@@ -1,16 +1,23 @@
 package com.dt2.gtavi.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import org.hibernate.validator.constraints.URL;
 
 @Entity
 public class Missao {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @Size(min = 3, max = 100, message = "O nome deve ter de 3 a 100 caracteres")
+    @NotBlank(message = "Nome não pode estar em branco")
     private String nome;
+    @NotBlank(message = "Local não pode estar em branco")
     private String local;
-    private String imagem;
     @Column(columnDefinition = "TEXT")
+    @URL(message = "A imagem deve ser uma URL válida")
+    private String imagem;
     private String descricao;
 
     public Missao(int id, String nome, String local, String imagem, String descricao) {
